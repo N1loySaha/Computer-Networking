@@ -1,0 +1,88 @@
+﻿1
+
+
+en
+erase startup config
+reload 
+en
+configure terminal
+hostname R1
+no ip domain lookup
+enable secret class
+
+
+
+
+banner motd &
+!!!AUTHORIZED ACCESS ONLY!!!
+******************************
+&
+line console 0
+password cisco
+login
+exit
+line vty 0 4
+password cisco
+login
+exit
+exit
+
+
+
+
+Password:
+en
+Password:
+conf t
+
+
+int fa0/0
+ip address 192.168.1.1 255.255.255.0
+no shut
+
+
+exit
+int se0/0/0
+ip address 192.168.2.1 255.255.255.0
+clock rate 64000
+no shut
+
+
+Password:
+enable
+Password:
+copy run start
+
+
+
+
+2
+en
+conf t
+hostname R2
+no ip domain lookup
+enable secret class
+banner motd &
+!!!AUTHORIZED ACCESS ONLY!!!
+******************************
+&
+line console 0
+password cisco
+login
+exit
+line vty 0 4
+password cisco
+login
+exit
+int se0/0/0
+ip address 192.168.2.2 255.255.255.0
+no shut
+end
+
+
+conf t
+interface fastethernet 0/0
+ip address 192.186.3.1 255.255.255.0
+no shut
+end 
+copy running-config startup-config

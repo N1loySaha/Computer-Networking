@@ -1,0 +1,6 @@
+﻿R1:
+En
+Conf t
+Int g0/0
+Ip helper-address 192.168.60.253
+Exit

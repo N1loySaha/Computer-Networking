@@ -1,0 +1,49 @@
+Edge Router
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 se0/0/0
+exit
+show ip route
+conf t
+ip route 0.0.0.0 0.0.0.0 se0/0/1 5
+exit
+show ip route
+conf t 
+int se0/0/0
+shut
+exit
+exit
+show ip route
+conf t 
+int se0/0/0
+no shut
+exit
+
+ipv6 routing
+ipv6 route ::/0 2001:DB8:A:2::1 5
+exit
+show ipv6 route
+
+conf t 
+int se0/0/0
+shut
+exit 
+exit
+show ipv6 route
+conf t
+int se0/0/0
+no shut
+exit
+
+
+
+
+
+
+
+
+PCA Command Prompt
+tracert 198.0.0.10
+tracert 198.0.0.10
+tracert 2001:DB8:F:F::10
+tracert 2001:DB8:F:F::10
